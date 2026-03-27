@@ -1,0 +1,9 @@
+{
+  "name": "hotel-reservation-app",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "postinstall": "cd backend && npm install",
+    "start": "cd backend && npm start"
+  }
+}
