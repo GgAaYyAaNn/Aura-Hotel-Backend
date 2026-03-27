@@ -3,7 +3,7 @@ import mongoose from "mongoose";
 const connectDB = async () => {
   try {
     if (!process.env.MONGO_URI) {
-      throw new Error("MONGO_URI is missing. If you are deploying to Railway/Vercel, ensure it is added to the Environment Variables in the dashboard.");
+      throw new Error("MONGO_URI is missing. Please add it to your Environment Variables in the project dashboard.");
     }
 
     const conn = await mongoose.connect(process.env.MONGO_URI, {
