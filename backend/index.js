@@ -10,7 +10,10 @@ import bookingRoutes from './routes/bookingRoutes.js';
 dotenv.config();
 
 connectDB().then(() => {
+  console.log('MongoDB connection established.');
   prewarmCache();
+}).catch(err => {
+  console.error('Failed to connect to MongoDB:', err.message);
 });
 
 const app = express();
