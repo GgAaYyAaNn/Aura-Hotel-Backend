@@ -11,7 +11,8 @@ const protect = async (req, res, next) => {
     try {
       token = req.headers.authorization.split(' ')[1];
 
-      const decoded = jwt.verify(token, process.env.JWT_SECRET);
+      const jwtSecret = process.env.JWT_SECRET || process.env.jwt_secret;
+      const decoded = jwt.verify(token, jwtSecret);
 
       req.user = await User.findById(decoded.id).select('-password');
 

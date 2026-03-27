@@ -50,7 +50,8 @@ const authUser = async (req, res) => {
 
 // Generate JWT
 const generateToken = (id) => {
-  return jwt.sign({ id }, process.env.JWT_SECRET, {
+  const jwtSecret = process.env.JWT_SECRET || process.env.jwt_secret;
+  return jwt.sign({ id }, jwtSecret, {
     expiresIn: '30d',
   });
 };
